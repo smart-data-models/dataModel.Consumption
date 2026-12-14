@@ -1,52 +1,142 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ConsumptionPoint: 
-      $ref: "https://smart-data-models.github.io/dataModel.Consumption/ConsumptionPoint/model.yaml#/ConsumptionPoint"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Consumption/ConsumptionPoint/swagger.yaml
 info:
-  description:  |
-    Information on a given consumption point
   title: ConsumptionPoint
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ConsumptionPoint
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Consumption/ConsumptionPoint/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Consumption/ConsumptionPoint/examples/example-normalized.jsonld"
+  description: Information on a given consumption point
+  version: 0.0.3
+externalDocs:
+  description: ConsumptionPoint data model
+  url: https://github.com/smart-data-models/dataModel.Consumption/tree/master/ConsumptionPoint
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getConsumptionPointEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ConsumptionPoint
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ConsumptionPoint'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Consumption/ConsumptionPoint/examples/example.jsonld'
+                  value:
+                  - id: did:consumpoint:EN04
+                    type: ConsumptionPoint
+                    consumptionPointCategory:
+                    - building
+                    name: CEIP JOAN MARAGALL
+                    alternateName: Centre d educacion infantil i primaria Joan Maragall
+                    address:
+                      addressCountry: ES
+                      streetAddress: Passeig del Pintor Sert, 1-9
+                      addressLocality: La Llagosta, Barcelona
+                      postalCode: 08120
+                    code: EN04
+                    dateCreated: '2016-08-08T10:18:16Z'
+                    dateModified: '2016-08-08T10:18:16Z'
+                    description: Edifici pertanyent al centre educatiu
+                    location:
+                      type: Polygon
+                      coordinates:
+                      - - - 100
+                          - 0
+                        - - 101
+                          - 0
+                        - - 101
+                          - 1
+                        - - 100
+                          - 1
+                        - - 100
+                          - 0
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Consumption/context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Consumption/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Consumption/ConsumptionPoint/examples/example-normalized.jsonld'
+                  value:
+                  - id: did:consumpoint:EN04
+                    type: ConsumptionPoint
+                    consumptionPointCategory:
+                      type: Property
+                      value:
+                      - building
+                    name:
+                      type: Property
+                      value: CEIP JOAN MARAGALL
+                    alternateName:
+                      type: Property
+                      value: Centre d'educació infantil iprimaria Joan Maragall
+                    address:
+                      type: Property
+                      values:
+                        addressCountry: ES
+                        streetAddress: Passeig del Pintor Sert, 1-9
+                        addressLocality: La Llagosta, Barcelona
+                        postalCode: 08120
+                    code:
+                      type: Property
+                      value: EN04
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        value: '2016-08-08T10:18:16Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': date-time
+                        value: '2016-08-08T10:18:16Z'
+                    description:
+                      type: Property
+                      value: Edifici pertanyent al centre educatiu
+                    location:
+                      type: Geoproperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - 100
+                            - 0
+                          - - 101
+                            - 0
+                          - - 101
+                            - 1
+                          - - 100
+                            - 1
+                          - - 100
+                            - 0
+                    '@context':
+                    - https://smart-data-models.github.io/dataModel.Consumption/context.jsonld
+components:
+  schemas:
+    ConsumptionPoint:
+      $ref: https://smart-data-models.github.io/dataModel.Consumption/ConsumptionPoint/model.yaml#/ConsumptionPoint
